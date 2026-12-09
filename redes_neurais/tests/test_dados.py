@@ -8,6 +8,7 @@ def test_carregar_base(dados):
     assert dados["X"].shape == (569, 30)
     assert dados["X"].dtype == np.float64
     assert len(dados["nomes"]) == 30
+    assert dados["rotulos"] == ["benigno", "maligno"]
 
     assert set(np.unique(dados["y"])) == {0, 1}
     assert int(np.sum(dados["y"] == 0)) == 357

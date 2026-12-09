@@ -147,7 +147,7 @@ def dados(nb, config):
 
     caminho_base = os.path.join(os.path.dirname(CAMINHO_NOTEBOOK), config["caminho_base"])
 
-    X, y, nomes = nb["carregar_base"](caminho_base)
+    X, y, nomes, rotulos = nb["carregar_base"](caminho_base, "diagnostico")
 
     gerador = np.random.default_rng(config["seed_divisao"])
 
@@ -156,7 +156,7 @@ def dados(nb, config):
     X_treino, X_validacao, X_teste = nb["padronizar"](X_treino, X_validacao, X_teste)
 
     return {
-        "X": X, "y": y, "nomes": nomes,
+        "X": X, "y": y, "nomes": nomes, "rotulos": rotulos,
         "X_treino": X_treino, "y_treino": y_treino,
         "X_validacao": X_validacao, "y_validacao": y_validacao,
         "X_teste": X_teste, "y_teste": y_teste,
