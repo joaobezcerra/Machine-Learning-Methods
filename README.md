@@ -36,3 +36,4 @@ Cada método possui o seu próprio notebook, README e testes dentro da pasta cor
 | Base | Arquivo | Usada em |
 |------|---------|----------|
 | Breast Cancer Wisconsin (Diagnostic) | `dados/breast_cancer_wisconsin.csv` | Redes Neurais |
+| Iris | `dados/iris.csv` | Redes Neurais |
