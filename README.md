@@ -1,0 +1,32 @@
+# Métodos de Machine Learning Implementados do Zero
+
+Trabalho de implementação de métodos de Machine Learning do zero, utilizando apenas NumPy, pandas e matplotlib.
+
+## Integrantes
+
+- **João Gabriel de Morais Bezerra** — [@joaobezcerra](https://github.com/joaobezcerra)
+
+## Objetivo
+
+Implementar em Python os principais métodos de Machine Learning sem o uso de bibliotecas de ML, aplicá-los em bases públicas e apresentar as métricas e as análises dos resultados.
+
+## Restrições
+
+A implementação utiliza apenas as seguintes bibliotecas:
+
+- **NumPy:** operações numéricas e geração de números aleatórios.
+- **pandas:** leitura e organização dos dados e dos resultados.
+- **matplotlib:** gráficos e visualizações.
+
+## Métodos
+
+| Método | Pasta | Situação |
+|--------|-------|----------|
+| Árvore de Decisão | `arvore_decisao` | A fazer |
+| Regressão Logística | `regressao_logistica` | A fazer |
+| K-Means | `kmeans` | A fazer |
+| KNN Classificador | `knn_classificador` | A fazer |
+| KNN Regressor | `knn_regressor` | A fazer |
+| Redes Neurais | [`redes_neurais`](redes_neurais) | Em andamento |
+
+Cada método possui o seu próprio notebook, README e testes dentro da pasta correspondente. As bases de dados ficam na pasta `dados`.
