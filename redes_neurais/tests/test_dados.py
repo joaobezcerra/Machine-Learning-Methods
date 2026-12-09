@@ -128,3 +128,45 @@ def test_codificar_one_hot(nb):
     esperado = np.array([[1.0, 0.0], [0.0, 1.0], [0.0, 1.0], [1.0, 0.0]])
 
     assert np.array_equal(resultado, esperado)
+
+
+# Função que verifica o formato da Iris e a codificação das espécies.
+def test_carregar_iris(dados_iris):
+
+    assert dados_iris["X"].shape == (150, 4)
+    assert dados_iris["rotulos"] == ["setosa", "versicolor", "virginica"]
+    assert dados_iris["qtd_classes"] == 3
+    assert dados_iris["classe_positiva"] is None
+
+    for classe in range(3):
+
+        assert int(np.sum(dados_iris["y"] == classe)) == 50
+
+
+# Função que verifica a divisão estratificada da Iris (cada conjunto tem as três espécies na mesma proporção).
+def test_divisao_da_iris(dados_iris):
+
+    assert len(dados_iris["y_treino"]) == 90
+    assert len(dados_iris["y_validacao"]) == 30
+    assert len(dados_iris["y_teste"]) == 30
+
+    for conjunto, qtd_por_classe in [("y_treino", 30), ("y_validacao", 10), ("y_teste", 10)]:
+
+        for classe in range(3):
+
+            assert int(np.sum(dados_iris[conjunto] == classe)) == qtd_por_classe
+
+
+# Função que verifica a padronização do treino da Iris.
+def test_padronizacao_da_iris(dados_iris):
+
+    assert np.allclose(dados_iris["X_treino"].mean(axis=0), 0.0, atol=1e-9)
+    assert np.allclose(dados_iris["X_treino"].std(axis=0), 1.0, atol=1e-9)
+
+
+# Função que verifica a codificação one-hot com três classes.
+def test_codificar_one_hot_tres_classes(nb):
+
+    resultado = nb["codificar_one_hot"](np.array([2, 0, 1]), 3)
+
+    assert np.array_equal(resultado, np.eye(3)[[2, 0, 1]])

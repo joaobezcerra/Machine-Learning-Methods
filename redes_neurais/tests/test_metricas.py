@@ -107,3 +107,56 @@ def test_avaliar_modelo(nb, dados):
     assert metricas["acuracia"] == pytest.approx(np.trace(matriz) / 113)
     assert set(metricas) == {"acuracia", "precisao", "revocacao", "especificidade", "f1", "perda"}
     assert metricas["perda"] > 0.0
+
+
+# Função que verifica a média macro em um caso de três classes, calculado à mão.
+def test_metricas_macro_tres_classes(nb):
+
+    matriz = np.array([[10, 0, 0], [0, 8, 2], [0, 1, 9]])
+
+    metricas = nb["calcular_metricas"](matriz, None)
+
+    # Precisões por classe: 10/10, 8/9 e 9/11. Revocações: 10/10, 8/10 e 9/10.
+    assert metricas["acuracia"] == pytest.approx(27 / 30)
+    assert metricas["precisao"] == pytest.approx((1.0 + 8 / 9 + 9 / 11) / 3)
+    assert metricas["revocacao"] == pytest.approx((1.0 + 0.8 + 0.9) / 3)
+
+    # Especificidades por classe (VN / (VN + FP)): 20/20, 19/20 e 18/20.
+    assert metricas["especificidade"] == pytest.approx((20 / 20 + 19 / 20 + 18 / 20) / 3)
+
+
+# Função que verifica que a média macro é a média simples dos F1 de cada classe.
+def test_f1_macro_e_media_dos_f1_das_classes(nb):
+
+    matriz = np.array([[7, 2, 1], [1, 8, 1], [0, 3, 7]])
+
+    f1_classes = [nb["calcular_metricas_classe"](matriz, classe)[3] for classe in range(3)]
+
+    assert nb["calcular_metricas"](matriz)["f1"] == pytest.approx(np.mean(f1_classes))
+
+
+# Função que verifica que informar a classe positiva usa apenas a classe informada.
+def test_classe_positiva_usa_apenas_a_classe_informada(nb):
+
+    matriz = np.array([[2, 1], [1, 3]])
+
+    metricas = nb["calcular_metricas"](matriz, 1)
+    precisao, revocacao, especificidade, f1 = nb["calcular_metricas_classe"](matriz, 1)
+
+    assert metricas["precisao"] == pytest.approx(precisao)
+    assert metricas["revocacao"] == pytest.approx(revocacao)
+    assert metricas["f1"] == pytest.approx(f1)
+
+
+# Função que verifica as métricas por classe quando a classe não tem amostras nem previsões.
+def test_metricas_classe_sem_amostras(nb):
+
+    matriz = np.array([[5, 0, 0], [0, 5, 0], [0, 0, 0]])
+
+    assert nb["calcular_metricas_classe"](matriz, 2) == (0.0, 0.0, 1.0, 0.0)
+
+
+# Função que verifica o baseline da Iris (três classes iguais).
+def test_baseline_da_iris(nb, dados_iris):
+
+    assert nb["calcular_baseline"](dados_iris["y_treino"], dados_iris["y_teste"]) == pytest.approx(1 / 3)

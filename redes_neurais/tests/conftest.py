@@ -138,16 +138,17 @@ def saida_notebook():
     return ler_saida_execucao_principal()
 
 
-# Função que carrega a base, divide e padroniza os dados com a configuração
-# do notebook. É calculada uma única vez, pois é usada por vários testes.
-@pytest.fixture(scope="session")
-def dados(nb, config):
+# Função que carrega uma das bases do notebook (pelo índice na lista de bases), divide e
+# padroniza os dados com a configuração do notebook.
+def preparar_dados(nb, config, indice_base):
 
     import numpy as np
 
-    caminho_base = os.path.join(os.path.dirname(CAMINHO_NOTEBOOK), config["caminho_base"])
+    base = config["bases"][indice_base]
 
-    X, y, nomes, rotulos = nb["carregar_base"](caminho_base, "diagnostico")
+    caminho_base = os.path.join(os.path.dirname(CAMINHO_NOTEBOOK), base["caminho"])
+
+    X, y, nomes, rotulos = nb["carregar_base"](caminho_base, base["coluna_alvo"])
 
     gerador = np.random.default_rng(config["seed_divisao"])
 
@@ -157,10 +158,27 @@ def dados(nb, config):
 
     return {
         "X": X, "y": y, "nomes": nomes, "rotulos": rotulos,
+        "rotulos_titulo": [rotulo.capitalize() for rotulo in rotulos],
+        "qtd_classes": len(rotulos),
+        "classe_positiva": base["classe_positiva"],
         "X_treino": X_treino, "y_treino": y_treino,
         "X_validacao": X_validacao, "y_validacao": y_validacao,
         "X_teste": X_teste, "y_teste": y_teste,
     }
+
+
+# Dados do Breast Cancer, calculados uma única vez, pois são usados por vários testes.
+@pytest.fixture(scope="session")
+def dados(nb, config):
+
+    return preparar_dados(nb, config, 0)
+
+
+# Dados da Iris, calculados uma única vez.
+@pytest.fixture(scope="session")
+def dados_iris(nb, config):
+
+    return preparar_dados(nb, config, 1)
 
 
 @pytest.fixture

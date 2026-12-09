@@ -4,10 +4,13 @@ import pandas as pd
 import pytest
 
 
-# Quantidade de amostras de validação e de teste, usada para converter acurácia em acertos.
+# Quantidade de amostras de validação e de teste do Breast Cancer, usada para converter acurácia em acertos.
 QTD_AMOSTRAS = 113
 
-# Acertos de validação de cada modelo (alpha, semente, acertos) registrados na execução do notebook.
+# Quantidade de amostras de validação e de teste da Iris.
+QTD_AMOSTRAS_IRIS = 30
+
+# Acertos de validação de cada modelo do Breast Cancer (alpha, semente, acertos) registrados na execução do notebook.
 ACERTOS_ALPHAS = [
     (0.001, 42, 103), (0.001, 43, 99), (0.001, 44, 100),
     (0.01, 42, 104), (0.01, 43, 105), (0.01, 44, 106),
@@ -15,7 +18,7 @@ ACERTOS_ALPHAS = [
     (0.1, 42, 106), (0.1, 43, 108), (0.1, 44, 106),
 ]
 
-# Acertos de validação de cada modelo (neurônios, semente, acertos) registrados na execução do notebook.
+# Acertos de validação de cada modelo do Breast Cancer (neurônios, semente, acertos) registrados na execução do notebook.
 ACERTOS_NEURONIOS = [
     (2, 42, 106), (2, 43, 105), (2, 44, 108),
     (4, 42, 107), (4, 43, 106), (4, 44, 106),
@@ -23,11 +26,27 @@ ACERTOS_NEURONIOS = [
     (16, 42, 107), (16, 43, 106), (16, 44, 106),
 ]
 
+# Acertos de validação de cada modelo da Iris (alpha, semente, acertos) registrados na execução do notebook.
+ACERTOS_ALPHAS_IRIS = [
+    (0.001, 42, 14), (0.001, 43, 14), (0.001, 44, 10),
+    (0.01, 42, 24), (0.01, 43, 24), (0.01, 44, 25),
+    (0.05, 42, 25), (0.05, 43, 27), (0.05, 44, 28),
+    (0.1, 42, 28), (0.1, 43, 28), (0.1, 44, 28),
+]
+
+# Acertos de validação de cada modelo da Iris (neurônios, semente, acertos) registrados na execução do notebook.
+ACERTOS_NEURONIOS_IRIS = [
+    (2, 42, 20), (2, 43, 27), (2, 44, 26),
+    (4, 42, 28), (4, 43, 25), (4, 44, 25),
+    (8, 42, 25), (8, 43, 27), (8, 44, 28),
+    (16, 42, 28), (16, 43, 28), (16, 44, 27),
+]
+
 
 # Função que converte os resultados em tuplas (parâmetro, semente, acertos de validação).
-def para_tuplas(resultados, parametro):
+def para_tuplas(resultados, parametro, qtd_amostras=QTD_AMOSTRAS):
 
-    return [(r[parametro], r["seed"], round(r["acuracia_validacao"] * QTD_AMOSTRAS)) for r in resultados]
+    return [(r[parametro], r["seed"], round(r["acuracia_validacao"] * qtd_amostras)) for r in resultados]
 
 
 # Função que monta um DataFrame de resultados pequeno para os testes do resumo.
@@ -159,7 +178,7 @@ def test_plotar_matriz_confusao(nb, sem_janela):
 @pytest.mark.lento
 def test_reproduz_comparacao_dos_alphas(nb, config, dados):
 
-    resultados = nb["comparar_alphas"](config["valores_alpha"], config["seeds"], dados["X_treino"], dados["y_treino"], dados["X_validacao"], dados["y_validacao"], config["neuronios_referencia"], config["qtd_epocas"], config["tamanho_lote"], config["qtd_classes"], config["classe_positiva"])
+    resultados = nb["comparar_alphas"](config["valores_alpha"], config["seeds"], dados["X_treino"], dados["y_treino"], dados["X_validacao"], dados["y_validacao"], config["neuronios_referencia"], config["qtd_epocas"], config["tamanho_lote"], dados["qtd_classes"], dados["classe_positiva"])
 
     assert para_tuplas(resultados, "alpha") == ACERTOS_ALPHAS
 
@@ -168,7 +187,7 @@ def test_reproduz_comparacao_dos_alphas(nb, config, dados):
 @pytest.mark.lento
 def test_reproduz_comparacao_dos_neuronios(nb, config, dados):
 
-    resultados = nb["comparar_neuronios"](config["lista_neuronios"], config["seeds"], dados["X_treino"], dados["y_treino"], dados["X_validacao"], dados["y_validacao"], config["alpha_referencia"], config["qtd_epocas"], config["tamanho_lote"], config["qtd_classes"], config["classe_positiva"])
+    resultados = nb["comparar_neuronios"](config["lista_neuronios"], config["seeds"], dados["X_treino"], dados["y_treino"], dados["X_validacao"], dados["y_validacao"], config["alpha_referencia"], config["qtd_epocas"], config["tamanho_lote"], dados["qtd_classes"], dados["classe_positiva"])
 
     assert para_tuplas(resultados, "neuronios") == ACERTOS_NEURONIOS
 
@@ -177,7 +196,7 @@ def test_reproduz_comparacao_dos_neuronios(nb, config, dados):
 @pytest.mark.lento
 def test_reproduz_avaliacao_final(nb, config, dados):
 
-    resultados = nb["avaliar_modelos_finais"](config["seeds"], dados["X_treino"], dados["y_treino"], dados["X_validacao"], dados["y_validacao"], dados["X_teste"], dados["y_teste"], 2, 0.1, config["qtd_epocas"], config["tamanho_lote"], config["qtd_classes"], config["classe_positiva"])
+    resultados = nb["avaliar_modelos_finais"](config["seeds"], dados["X_treino"], dados["y_treino"], dados["X_validacao"], dados["y_validacao"], dados["X_teste"], dados["y_teste"], 2, 0.1, config["qtd_epocas"], config["tamanho_lote"], dados["qtd_classes"], dados["classe_positiva"])
 
     df = pd.DataFrame(resultados)
 
@@ -195,7 +214,7 @@ def test_reproduz_avaliacao_final(nb, config, dados):
 @pytest.mark.lento
 def test_reproduz_modelo_ilustrado(nb, config, dados, sem_janela, capsys):
 
-    nb["ilustrar_modelo"](dados["X_treino"], dados["y_treino"], dados["X_validacao"], dados["y_validacao"], dados["X_teste"], dados["y_teste"], 2, 0.1, config["qtd_epocas"], config["tamanho_lote"], config["qtd_classes"], config["classe_positiva"], config["rotulos_classes"], 42)
+    nb["ilustrar_modelo"](dados["X_treino"], dados["y_treino"], dados["X_validacao"], dados["y_validacao"], dados["X_teste"], dados["y_teste"], 2, 0.1, config["qtd_epocas"], config["tamanho_lote"], dados["qtd_classes"], dados["classe_positiva"], dados["rotulos_titulo"], 42)
 
     saida = capsys.readouterr().out
 
@@ -208,12 +227,92 @@ def test_reproduz_modelo_ilustrado(nb, config, dados, sem_janela, capsys):
     assert len(plt.get_fignums()) == 2
 
 
+# Função que verifica o gráfico de comparação entre as bases (uma linha por base).
+def test_plotar_comparacao_bases(nb, sem_janela):
+
+    resumo = nb["resumir_resultados"](montar_resultados(), "alpha")
+
+    nb["plotar_comparacao_bases"]({"Base A": resumo, "Base B": resumo}, "alpha", "Comparação", "Alpha")
+
+    ax = plt.gcf().axes[0]
+
+    legenda = [texto.get_text() for texto in ax.get_legend().get_texts()]
+
+    assert legenda == ["Base A", "Base B"]
+    assert [tick.get_text() for tick in ax.get_xticklabels()] == ["0.01", "0.1"]
+    assert ax.get_title().startswith("Comparação")
+
+
+# Função que reproduz a comparação dos alphas da Iris com a configuração do notebook.
+@pytest.mark.lento
+def test_reproduz_comparacao_dos_alphas_iris(nb, config, dados_iris):
+
+    resultados = nb["comparar_alphas"](config["valores_alpha"], config["seeds"], dados_iris["X_treino"], dados_iris["y_treino"], dados_iris["X_validacao"], dados_iris["y_validacao"], config["neuronios_referencia"], config["qtd_epocas"], config["tamanho_lote"], dados_iris["qtd_classes"], dados_iris["classe_positiva"])
+
+    assert para_tuplas(resultados, "alpha", QTD_AMOSTRAS_IRIS) == ACERTOS_ALPHAS_IRIS
+
+
+# Função que reproduz a comparação dos neurônios da Iris com a configuração do notebook.
+@pytest.mark.lento
+def test_reproduz_comparacao_dos_neuronios_iris(nb, config, dados_iris):
+
+    resultados = nb["comparar_neuronios"](config["lista_neuronios"], config["seeds"], dados_iris["X_treino"], dados_iris["y_treino"], dados_iris["X_validacao"], dados_iris["y_validacao"], config["alpha_referencia"], config["qtd_epocas"], config["tamanho_lote"], dados_iris["qtd_classes"], dados_iris["classe_positiva"])
+
+    assert para_tuplas(resultados, "neuronios", QTD_AMOSTRAS_IRIS) == ACERTOS_NEURONIOS_IRIS
+
+
+# Função que reproduz a avaliação final da Iris no teste e compara com os valores do README.
+@pytest.mark.lento
+def test_reproduz_avaliacao_final_iris(nb, config, dados_iris):
+
+    resultados = nb["avaliar_modelos_finais"](config["seeds"], dados_iris["X_treino"], dados_iris["y_treino"], dados_iris["X_validacao"], dados_iris["y_validacao"], dados_iris["X_teste"], dados_iris["y_teste"], 16, 0.1, config["qtd_epocas"], config["tamanho_lote"], dados_iris["qtd_classes"], dados_iris["classe_positiva"])
+
+    df = pd.DataFrame(resultados)
+
+    assert [round(a * QTD_AMOSTRAS_IRIS) for a in df["acuracia_teste"]] == [29, 29, 30]
+
+    assert df["acuracia_teste"].mean() * 100 == pytest.approx(97.78, abs=0.01)
+    assert df["precisao_teste"].mean() * 100 == pytest.approx(97.98, abs=0.01)
+    assert df["revocacao_teste"].mean() * 100 == pytest.approx(97.78, abs=0.01)
+    assert df["f1_teste"].mean() * 100 == pytest.approx(97.77, abs=0.01)
+
+
+# Função que reproduz o modelo ilustrado da Iris (16 neurônios, alpha 0,1 e semente 42).
+@pytest.mark.lento
+def test_reproduz_modelo_ilustrado_iris(nb, config, dados_iris, sem_janela, capsys):
+
+    nb["ilustrar_modelo"](dados_iris["X_treino"], dados_iris["y_treino"], dados_iris["X_validacao"], dados_iris["y_validacao"], dados_iris["X_teste"], dados_iris["y_teste"], 16, 0.1, config["qtd_epocas"], config["tamanho_lote"], dados_iris["qtd_classes"], dados_iris["classe_positiva"], dados_iris["rotulos_titulo"], 42)
+
+    saida = capsys.readouterr().out
+
+    assert "[[10  0  0]" in saida
+    assert " [ 0 10  0]" in saida
+    assert " [ 0  1  9]]" in saida
+    assert "Acurácia: 0.9667" in saida
+
+    assert len(plt.get_fignums()) == 2
+
+
+# Função que verifica as bases e os parâmetros lidos da execução principal do notebook.
+def test_configuracao_das_bases(config):
+
+    assert [base["nome"] for base in config["bases"]] == ["Breast Cancer", "Iris"]
+    assert config["bases"][0]["classe_positiva"] == 1
+    assert config["bases"][1]["classe_positiva"] is None
+    assert config["seeds"] == [42, 43, 44]
+
+
 # Função que verifica que a saída salva no notebook corresponde ao que foi reproduzido.
 def test_saida_salva_do_notebook(saida_notebook):
 
-    assert "Benignos: 357 | Malignos: 212" in saida_notebook
+    assert "BASE: Breast Cancer" in saida_notebook
     assert "Treino: 343 | Validação: 113 | Teste: 113" in saida_notebook
-    assert "Acurácia do classificador de referência (sempre benigno): 0.6283" in saida_notebook
-    assert "Alpha: 0.1" in saida_notebook
-    assert "Neurônios: 2" in saida_notebook
+    assert "Acurácia do classificador de referência (sempre a classe mais frequente): 0.6283" in saida_notebook
     assert "[[68  3]" in saida_notebook
+
+    assert "BASE: Iris" in saida_notebook
+    assert "Treino: 90 | Validação: 30 | Teste: 30" in saida_notebook
+    assert "Acurácia do classificador de referência (sempre a classe mais frequente): 0.3333" in saida_notebook
+    assert "[[10  0  0]" in saida_notebook
+
+    assert "COMPARAÇÃO FINAL NO TESTE" in saida_notebook
