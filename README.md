@@ -7,7 +7,7 @@ Trabalho de implementação de métodos de Machine Learning do zero, utilizando 
 - **João Gabriel de Morais Bezerra** — [@joaobezcerra](https://github.com/joaobezcerra)
 - **Gustavo Leão Pontes Nunes** — [@Gustavolpn](https://github.com/Gustavolpn)
 - **João Pedro Pedroso Biffe Lopes** — [@JP-Pedroso](https://github.com/JP-Pedroso)
-- **Yan Yan Felipe Dutra Martins** — [@YanDutrx](https://github.com/YanDutrx)
+- **Yan Felipe Dutra Martins** — [@YanDutrx](https://github.com/YanDutrx)
 
 ## Objetivo
 
