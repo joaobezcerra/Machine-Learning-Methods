@@ -27,6 +27,12 @@ A implementação utiliza apenas as seguintes bibliotecas:
 | K-Means | `kmeans` | A fazer |
 | KNN Classificador | `knn_classificador` | A fazer |
 | KNN Regressor | `knn_regressor` | A fazer |
-| Redes Neurais | [`redes_neurais`](redes_neurais) | Em andamento |
+| Redes Neurais | [`redes_neurais`](redes_neurais) | Concluído |
 
 Cada método possui o seu próprio notebook, README e testes dentro da pasta correspondente. As bases de dados ficam na pasta `dados`.
+
+## Bases de dados
+
+| Base | Arquivo | Usada em |
+|------|---------|----------|
+| Breast Cancer Wisconsin (Diagnostic) | `dados/breast_cancer_wisconsin.csv` | Redes Neurais |
