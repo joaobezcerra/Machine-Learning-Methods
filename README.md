@@ -29,9 +29,9 @@ A implementação utiliza apenas as seguintes bibliotecas:
 | Método | Pasta | Situação |
 |--------|-------|----------|
 | Árvore de Decisão | `arvore_decisao` | A fazer |
-| Regressão Logística | `regressao_logistica` | Concluído |
-| K-Means | `kmeans` | Concluído |
-| KNN Classificador | `knn_classificador` | Concluído |
+| Regressão Logística | [`RegressaoLogistica`](RegressaoLogistica) | Concluído |
+| K-Means | [`KMeans`](KMeans) | Concluído |
+| KNN Classificador | [`KNNClassificador`](KNNClassificador) | Concluído |
 | KNN Regressor | `knn_regressor` | A fazer |
 | Redes Neurais | [`redes_neurais`](redes_neurais) | Concluído |
 
@@ -42,4 +42,6 @@ Cada método possui o seu próprio notebook, README e testes dentro da pasta cor
 | Base | Arquivo | Usada em |
 |------|---------|----------|
 | Breast Cancer Wisconsin (Diagnostic) | `dados/breast_cancer_wisconsin.csv` | Redes Neurais |
-| Iris | `dados/iris.csv` | Redes Neurais |
+| Iris | `dados/iris.csv` | Redes Neurais, KMeans e KNN Classificador |
+| Breast Cancer | `dados/breast_cancer.csv` | Regressão Logística |
+| Diabetes | `dados/diabetes.csv` | Regressão Logística |
