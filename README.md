@@ -8,6 +8,9 @@ Trabalho de implementação de métodos de Machine Learning do zero, utilizando 
 - **Gustavo Leão Pontes Nunes** — [@Gustavolpn](https://github.com/Gustavolpn)
 - **João Pedro Pedroso Biffe Lopes** — [@JP-Pedroso](https://github.com/JP-Pedroso)
 - **Yan Felipe Dutra Martins** — [@YanDutrx](https://github.com/YanDutrx)
+- **Nathan Alves da Cruz Silveira** — [@Nathanzao](https://github.com/Nathanzao)
+- **Lucas Henrique Gregorio** — [@mrrobot378](https://github.com/mrrobot378)
+- **Nicolas da Silva** — [@NicolasDCB](https://github.com/NicolasDCB)
 
 ## Objetivo
 
@@ -26,9 +29,9 @@ A implementação utiliza apenas as seguintes bibliotecas:
 | Método | Pasta | Situação |
 |--------|-------|----------|
 | Árvore de Decisão | `arvore_decisao` | A fazer |
-| Regressão Logística | `regressao_logistica` | A fazer |
-| K-Means | `kmeans` | A fazer |
-| KNN Classificador | `knn_classificador` | A fazer |
+| Regressão Logística | `regressao_logistica` | Concluído |
+| K-Means | `kmeans` | Concluído |
+| KNN Classificador | `knn_classificador` | Concluído |
 | KNN Regressor | `knn_regressor` | A fazer |
 | Redes Neurais | [`redes_neurais`](redes_neurais) | Concluído |
 
