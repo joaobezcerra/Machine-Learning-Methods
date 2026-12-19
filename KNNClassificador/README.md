@@ -1,6 +1,6 @@
 # KNN Classificador
 
-Este projeto usa o algoritmo KNN em Python para classificar flores da base Iris.
+Este projeto usa o algoritmo KNN em linguagem Python para classificar flores da base Iris.
 
 ## Base de dados
 
