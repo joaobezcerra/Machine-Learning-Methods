@@ -30,7 +30,7 @@ A implementação utiliza apenas as seguintes bibliotecas:
 
 | Método | Pasta | Situação |
 |--------|-------|----------|
-| Árvore de Decisão | `arvore_decisao` | A fazer |
+| Árvore de Decisão | [`ArvoreDecisao`](ArvoreDecisao) | Concluído |
 | Regressão Logística | [`RegressaoLogistica`](RegressaoLogistica) | Concluído |
 | K-Means | [`KMeans`](KMeans) | Concluído |
 | KNN Classificador | [`KNNClassificador`](KNNClassificador) | Concluído |
