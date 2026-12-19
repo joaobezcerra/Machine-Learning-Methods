@@ -11,6 +11,8 @@ Trabalho de implementação de métodos de Machine Learning do zero, utilizando 
 - **Nathan Alves da Cruz Silveira** — [@Nathanzao](https://github.com/Nathanzao)
 - **Lucas Henrique Gregorio** — [@mrrobot378](https://github.com/mrrobot378)
 - **Nicolas da Silva** — [@NicolasDCB](https://github.com/NicolasDCB)
+- **Andressa Yida** — [@and-yida](https://github.com/and-yida)
+
 
 ## Objetivo
 
